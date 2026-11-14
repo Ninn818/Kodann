@@ -1,4 +1,43 @@
-/* Additional Obsidian Bases card styles */
+
+
+body {
+    --cc-shadow-rgb: 0, 0, 0;
+    --cc-shadow-soft: 0.1;
+    --cc-shadow-lift: 0.18;
+    --cc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Foil rainbow: eight stops plus the sheen. Themes can override
+       these (see the Tessera override) without touching the rules. */
+    --foil-1: var(--color-red);
+    --foil-2: var(--color-orange);
+    --foil-3: var(--color-yellow);
+    --foil-4: var(--color-green);
+    --foil-5: var(--color-cyan);
+    --foil-6: var(--color-blue);
+    --foil-7: var(--color-purple);
+    --foil-8: var(--color-pink);
+    --foil-sheen-1: var(--color-cyan);
+    --foil-sheen-2: var(--color-pink);
+    --foil-sheen-3: var(--color-yellow);
+}
+
+.theme-dark {
+    --cc-shadow-soft: 0.35;
+    --cc-shadow-lift: 0.55;
+}
+
+@property --cc-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes cc-foil-spin {
+    to { --cc-angle: 360deg; }
+}
+
+
+/* ── Optional: hide Bases chrome in reading view ───────────── */
 
 .markdown-reading-view .hide-bases-header .bases-header,
 .markdown-reading-view .hide-bases-header .bases-toolbar,
@@ -7,134 +46,654 @@
     display: none !important;
 }
 
-.polaroid-cards {
-    --bases-cards-item-background: var(--background-primary);
-    --bases-cards-item-border-color: var(--background-modifier-border);
-    --bases-cards-item-border-radius: 3px;
-    --bases-cards-item-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-}
+
+/* ═════════════════════════════════════════════════════════════
+   1. POLAROID: taped-up photos, each hung a little crooked
+   ═════════════════════════════════════════════════════════════ */
 
 .polaroid-cards .bases-cards-item {
-    background: var(--background-primary);
+    --tilt: -1.4deg;
+    --tape: var(--color-yellow);
+    --tape-angle: -3deg;
+
+    padding: 10px 10px 30px;
+    overflow: visible; /* Bases clips cards by default; the tape must poke out */
+
+    background: var(--background-primary-alt);
     border: 1px solid var(--background-modifier-border);
-    border-radius: 4px;
-    padding: 8px 8px 20px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    transform: rotate(-0.5deg);
-    transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.polaroid-cards .bases-cards-item:nth-child(even) {
-    transform: rotate(0.5deg);
-}
-
-.polaroid-cards .bases-cards-item:hover {
-    transform: translateY(-3px) rotate(0deg);
-    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.12);
-}
-
-.polaroid-cards .bases-cards-item img {
     border-radius: 2px;
+
+    box-shadow:
+        0 1px 1px rgba(var(--cc-shadow-rgb), 0.06),
+        0 8px 16px -8px rgba(var(--cc-shadow-rgb), var(--cc-shadow-soft));
+
+    transform: rotate(var(--tilt));
+    transition: transform 240ms var(--cc-ease), box-shadow 240ms var(--cc-ease);
 }
 
-.polaroid-cards .bases-cards-item-title {
-    padding-top: 10px;
-    text-align: center;
-    font-family: var(--font-text);
-    font-weight: 600;
+/* Headroom so the first row's tape isn't clipped by the container */
+.polaroid-cards :is(.bases-cards-container, .bases-cards-group) {
+    padding-top: 14px;
 }
 
-/* Library catalog cards */
-
-.library-cards {
-    --library-card-rule: var(--background-modifier-border);
-}
-
-.library-cards .bases-cards-item {
-    position: relative;
-    overflow: hidden;
-    padding: 14px;
-    background-color: var(--background-primary);
-    background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 27px,
-        var(--library-card-rule) 28px
-    );
-    border: 1px solid var(--background-modifier-border);
-    border-left: 4px solid var(--color-accent);
-    border-radius: 3px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-    transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.library-cards .bases-cards-item:hover {
-    border-left-color: var(--color-accent-hover);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
-}
-
-.library-cards .bases-cards-item-title {
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--background-modifier-border);
-    font-family: var(--font-monospace);
-    font-size: 0.95em;
-    letter-spacing: 0.02em;
-}
-
-.library-cards .bases-cards-item-property {
-    padding: 3px 0;
-    font-size: 0.85em;
-}
-
-.library-cards .bases-cards-item-property-name {
-    color: var(--text-muted);
-    font-size: 0.8em;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* Postage and stationery cards */
-
-.postage-cards .bases-cards-item {
-    position: relative;
-    padding: 14px;
-    background-color: var(--background-primary);
-    border: 1px dashed var(--color-accent);
-    border-radius: 4px;
-    box-shadow: inset 0 0 0 4px var(--background-secondary);
-    transition: border-style 160ms ease, transform 160ms ease;
-}
-
-.postage-cards .bases-cards-item::before {
+/* Strip of torn washi tape */
+.polaroid-cards .bases-cards-item::before {
     content: "";
     position: absolute;
-    top: 7px;
-    right: 7px;
-    width: 13px;
-    height: 17px;
-    border: 1px dashed var(--color-accent);
-    background-color: var(--background-secondary);
-    opacity: 0.8;
+    top: -11px;
+    left: 50%;
+    z-index: 3;
+
+    width: 66px;
+    height: 20px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.2) 0 1px,
+            rgba(80, 55, 50, 0.05) 1px 2px,
+            transparent 2px 4px
+        ),
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--tape) 68%, white 32%),
+            color-mix(in srgb, var(--tape) 58%, var(--background-primary))
+        );
+    clip-path: polygon(
+        0 8%, 6% 3%, 12% 7%, 20% 1%, 27% 6%, 36% 2%, 44% 7%, 54% 1%,
+        62% 6%, 71% 2%, 80% 6%, 89% 1%, 96% 5%, 100% 0,
+        97% 20%, 100% 38%, 96% 54%, 100% 70%, 95% 100%,
+        88% 96%, 80% 100%, 72% 95%, 64% 100%, 56% 96%, 48% 100%,
+        40% 95%, 32% 100%, 24% 96%, 16% 100%, 8% 95%, 2% 100%,
+        6% 82%, 0 64%, 4% 46%, 0 28%
+    );
+
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 1px solid rgba(50, 40, 35, 0.12);
+    filter: drop-shadow(0 1px 1px rgba(var(--cc-shadow-rgb), 0.2));
+    transform: translateX(-50%) rotate(var(--tape-angle));
     pointer-events: none;
 }
 
-.postage-cards .bases-cards-item:hover {
-    transform: translateY(-2px);
-    border-style: solid;
+.polaroid-cards .bases-cards-item:nth-child(3n + 1) { --tilt: -1.4deg; --tape: var(--color-yellow); --tape-angle: -3deg; }
+.polaroid-cards .bases-cards-item:nth-child(3n + 2) { --tilt: 1deg;    --tape: var(--color-cyan);   --tape-angle: 2deg; }
+.polaroid-cards .bases-cards-item:nth-child(3n + 3) { --tilt: -0.3deg; --tape: var(--color-pink);   --tape-angle: -1deg; }
+
+.polaroid-cards .bases-cards-item:hover {
+    z-index: 3;
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+    box-shadow:
+        0 1px 1px rgba(var(--cc-shadow-rgb), 0.06),
+        0 18px 28px -10px rgba(var(--cc-shadow-rgb), var(--cc-shadow-lift));
 }
 
-.postage-cards .bases-cards-item-title {
-    padding-right: 18px;
-    padding-bottom: 8px;
-    border-bottom: 1px dotted var(--background-modifier-border);
+/* Photo: slightly faded like film, full color on hover */
+.polaroid-cards .bases-cards-item :is(.bases-cards-cover, img) {
+    border-radius: 1px;
+    box-shadow: inset 0 0 0 1px rgba(var(--cc-shadow-rgb), 0.12);
+    filter: saturate(0.88) contrast(1.03);
+    transition: filter 240ms var(--cc-ease);
+}
+
+.polaroid-cards .bases-cards-item:hover :is(.bases-cards-cover, img) {
+    filter: none;
+}
+
+/* Handwritten-caption feel on the thick bottom border */
+.polaroid-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    padding-top: 10px;
+    text-align: center;
+    font-style: italic;
     font-weight: 600;
+
+    font-size: 0.78em;
+    line-height: 1.25;
+    letter-spacing: 0;
+
+    /* Wrap to two lines before truncating */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
 }
 
-.postage-cards .bases-cards-item-property {
-    padding-top: 5px;
+.polaroid-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    text-align: center;
+    font-size: 0.82em;
+    color: var(--text-muted);
+}
+
+.bases-cards-line.bases-rendered-value[data-property-type="text"] {
+    font-size: 0.84em;
+    line-height: 1.2;
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   2. STICKY: pinned notes in rotating colors, folded corners
+   ═════════════════════════════════════════════════════════════ */
+
+.sticky-cards .bases-cards-item {
+    --note: var(--color-yellow);
+    --tilt: -1.2deg;
+    --fold: 22px;
+
+    padding: 24px 16px 18px;
+
+    background-color: color-mix(in srgb, var(--note) 34%, var(--background-primary));
+    border: 0;
+    border-radius: 2px 2px 0 2px;
+
+    box-shadow:
+        0 1px 1px rgba(var(--cc-shadow-rgb), 0.08),
+        0 10px 14px -8px rgba(var(--cc-shadow-rgb), var(--cc-shadow-soft));
+
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 0;
+    transition: transform 260ms var(--cc-ease), box-shadow 260ms var(--cc-ease);
+}
+
+/* Push pin */
+.sticky-cards .bases-cards-item::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    z-index: 2;
+
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        color-mix(in srgb, var(--note) 45%, white),
+        var(--note) 55%,
+        color-mix(in srgb, var(--note) 55%, black)
+    );
+    box-shadow: 0 2px 3px rgba(var(--cc-shadow-rgb), 0.3);
+    pointer-events: none;
+}
+
+/* Folded bottom-right corner */
+.sticky-cards .bases-cards-item::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: var(--fold);
+    height: var(--fold);
+
+    background: linear-gradient(
+        135deg,
+        var(--background-primary) 0 50%,
+        color-mix(in srgb, var(--note) 38%, var(--background-secondary)) 50%,
+        color-mix(in srgb, var(--note) 62%, var(--background-secondary)) 100%
+    );
+    pointer-events: none;
+}
+
+.sticky-cards .bases-cards-item:nth-child(6n + 1) { --note: var(--color-yellow); --tilt: -1.2deg; }
+.sticky-cards .bases-cards-item:nth-child(6n + 2) { --note: var(--color-pink);   --tilt: 1.1deg; }
+.sticky-cards .bases-cards-item:nth-child(6n + 3) { --note: var(--color-cyan);   --tilt: -0.5deg; }
+.sticky-cards .bases-cards-item:nth-child(6n + 4) { --note: var(--color-green);  --tilt: 1.6deg; }
+.sticky-cards .bases-cards-item:nth-child(6n + 5) { --note: var(--color-orange); --tilt: -1.6deg; }
+.sticky-cards .bases-cards-item:nth-child(6n + 6) { --note: var(--color-purple); --tilt: 0.6deg; }
+
+/* Swings on its pin when hovered */
+.sticky-cards .bases-cards-item:hover {
+    z-index: 3;
+    transform: rotate(calc(var(--tilt) * -0.4)) scale(1.03);
+    box-shadow:
+        0 1px 1px rgba(var(--cc-shadow-rgb), 0.08),
+        0 18px 24px -10px rgba(var(--cc-shadow-rgb), var(--cc-shadow-lift));
+}
+
+.sticky-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.sticky-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    font-size: 0.86em;
+    color: color-mix(in srgb, var(--text-normal) 80%, transparent);
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   3. TICKET: notched stubs, perforation, auto serial numbers
+   ═════════════════════════════════════════════════════════════ */
+
+.ticket-cards {
+    counter-reset: ticket;
+}
+
+.ticket-cards .bases-cards-item {
+    --y: 52px;
+    --n: 9px;
+    --accent: var(--color-accent);
+
+    counter-increment: ticket;
+    padding: 0 16px 30px;
+
+    border: 1px solid var(--background-modifier-border);
+    border-bottom: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    border-radius: 6px;
+
+    /* Tinted stub above the perforation, plain body below */
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--accent) 15%, var(--background-primary)) var(--y),
+        var(--background-primary) var(--y)
+    );
+
+    /* Semicircle notches punched out of both sides at the perforation */
+    -webkit-mask:
+        radial-gradient(circle var(--n) at 0 var(--y), #0000 97%, #000),
+        radial-gradient(circle var(--n) at 100% var(--y), #0000 97%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+        radial-gradient(circle var(--n) at 0 var(--y), #0000 97%, #000),
+        radial-gradient(circle var(--n) at 100% var(--y), #0000 97%, #000);
+    mask-composite: intersect;
+
+    transition: transform 200ms var(--cc-ease);
+}
+
+.ticket-cards .bases-cards-item:nth-child(3n + 2) { --accent: var(--color-orange); }
+.ticket-cards .bases-cards-item:nth-child(3n + 3) { --accent: var(--color-cyan); }
+
+/* Perforation line */
+.ticket-cards .bases-cards-item::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--y) - 1px);
+    left: calc(var(--n) + 6px);
+    right: calc(var(--n) + 6px);
+
+    border-top: 2px dashed color-mix(in srgb, var(--text-faint) 60%, transparent);
+    pointer-events: none;
+}
+
+/* Serial number, counted automatically */
+.ticket-cards .bases-cards-item::after {
+    content: "Nº " counter(ticket, decimal-leading-zero);
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+
+    font-family: var(--font-monospace);
+    font-size: 0.65em;
+    letter-spacing: 0.14em;
+    color: var(--text-faint);
+    pointer-events: none;
+}
+
+.ticket-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    height: var(--y);
+    line-height: var(--y);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 55%, var(--text-normal));
+}
+
+.ticket-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    padding-top: 6px;
     font-size: 0.88em;
 }
 
-.postage-cards .bases-cards-item-property-name {
+.ticket-cards .bases-cards-item:hover {
+    transform: translateY(-3px) rotate(-0.6deg);
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   4. INDEX: ruled library cards with a margin line, punch hole,
+      and a little stack of cards underneath
+   ═════════════════════════════════════════════════════════════ */
+
+.index-cards .bases-cards-item {
+    --rule: 26px;
+    --pad: 8px;
+    --ink: var(--color-blue);
+    --margin: var(--color-red);
+
+    padding: var(--pad) 14px 14px 42px;
+
+    background-color: var(--background-primary);
+    background-image:
+        /* red margin line */
+        linear-gradient(
+            to right,
+            transparent 32px,
+            color-mix(in srgb, var(--margin) 45%, transparent) 32px 33px,
+            transparent 33px
+        ),
+        /* blue ruled lines */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 calc(var(--rule) - 1px),
+            color-mix(in srgb, var(--ink) 26%, transparent) calc(var(--rule) - 1px) var(--rule)
+        );
+    background-position: 0 0, 0 var(--pad);
+    background-repeat: no-repeat, repeat;
+
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 3px;
+
+    /* Stack of cards peeking out below */
+    box-shadow:
+        0 3px 0 -1px var(--background-primary),
+        0 3px 0 0 var(--background-modifier-border),
+        0 6px 0 -2px var(--background-primary),
+        0 6px 0 -1px var(--background-modifier-border),
+        0 12px 14px -8px rgba(var(--cc-shadow-rgb), var(--cc-shadow-soft));
+
+    transition: transform 200ms var(--cc-ease), box-shadow 200ms var(--cc-ease);
+}
+
+/* Punch hole */
+.index-cards .bases-cards-item::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 11px;
+
+    width: 11px;
+    height: 11px;
+    margin-top: -5px;
+    border-radius: 50%;
+
+    background: var(--background-secondary);
+    box-shadow: inset 0 1px 2px rgba(var(--cc-shadow-rgb), 0.3);
+    pointer-events: none;
+}
+
+/* Title sits on the first line; its underline is the red header rule */
+.index-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    box-sizing: border-box;
+    height: var(--rule);
+    line-height: calc(var(--rule) - 2px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    border-bottom: 1px solid color-mix(in srgb, var(--margin) 60%, transparent);
+
+    font-family: var(--font-monospace);
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Every property lands exactly on a ruled line */
+.index-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    padding: 0;
+    line-height: var(--rule);
+    font-size: 0.85em;
+}
+
+.index-cards .bases-cards-item :is(.bases-cards-item-property-name, .bases-cards-property-name) {
+    margin-right: 0.5em;
+    font-size: 0.78em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--text-faint);
+}
+
+.index-cards .bases-cards-item:hover {
+    transform: translateY(-3px) rotate(0.4deg);
+    box-shadow:
+        0 3px 0 -1px var(--background-primary),
+        0 3px 0 0 var(--background-modifier-border),
+        0 6px 0 -2px var(--background-primary),
+        0 6px 0 -1px var(--background-modifier-border),
+        0 18px 20px -10px rgba(var(--cc-shadow-rgb), var(--cc-shadow-lift));
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   5. POSTAGE: perforated stamps with a postmark, each its own color
+   ═════════════════════════════════════════════════════════════ */
+
+.postage-cards .bases-cards-item {
+    --stamp: var(--color-red);
+    --scallop: 4px;
+    --pitch: 12px;
+
+    padding: 22px 22px 18px;
+
+    background: color-mix(in srgb, var(--stamp) 8%, var(--background-primary-alt));
+    border: 0;
+    border-radius: 0;
+
+    /* Perforated edge: a row of semicircle bites along all four sides */
+    -webkit-mask:
+        radial-gradient(circle var(--scallop) at 50% 0, #0000 97%, #000) center / var(--pitch) 100% repeat-x,
+        radial-gradient(circle var(--scallop) at 50% 100%, #0000 97%, #000) center / var(--pitch) 100% repeat-x,
+        radial-gradient(circle var(--scallop) at 0 50%, #0000 97%, #000) center / 100% var(--pitch) repeat-y,
+        radial-gradient(circle var(--scallop) at 100% 50%, #0000 97%, #000) center / 100% var(--pitch) repeat-y;
+    -webkit-mask-composite: source-in;
+    mask:
+        radial-gradient(circle var(--scallop) at 50% 0, #0000 97%, #000) center / var(--pitch) 100% repeat-x,
+        radial-gradient(circle var(--scallop) at 50% 100%, #0000 97%, #000) center / var(--pitch) 100% repeat-x,
+        radial-gradient(circle var(--scallop) at 0 50%, #0000 97%, #000) center / 100% var(--pitch) repeat-y,
+        radial-gradient(circle var(--scallop) at 100% 50%, #0000 97%, #000) center / 100% var(--pitch) repeat-y;
+    mask-composite: intersect;
+
+    transition: transform 220ms var(--cc-ease);
+}
+
+.postage-cards .bases-cards-item:nth-child(4n + 1) { --stamp: var(--color-red); }
+.postage-cards .bases-cards-item:nth-child(4n + 2) { --stamp: var(--color-blue); }
+.postage-cards .bases-cards-item:nth-child(4n + 3) { --stamp: var(--color-green); }
+.postage-cards .bases-cards-item:nth-child(4n + 4) { --stamp: var(--color-orange); }
+
+/* Printed inner frame */
+.postage-cards .bases-cards-item::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    z-index: 1;
+    border: 1px solid color-mix(in srgb, var(--stamp) 55%, transparent);
+    pointer-events: none;
+}
+
+/* Postmark with a double ring */
+.postage-cards .bases-cards-item::after {
+    content: "✦";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    border: 2px solid color-mix(in srgb, var(--stamp) 45%, transparent);
+    border-radius: 50%;
+    outline: 1px solid color-mix(in srgb, var(--stamp) 35%, transparent);
+    outline-offset: 2px;
+
+    font-size: 13px;
+    color: color-mix(in srgb, var(--stamp) 55%, transparent);
+
+    transform: rotate(-14deg);
+    pointer-events: none;
+}
+
+.postage-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    padding-right: 44px;
+    padding-bottom: 6px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--stamp) 60%, var(--text-normal));
+}
+
+.postage-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    padding-top: 4px;
+    font-size: 0.86em;
+}
+
+.postage-cards .bases-cards-item :is(.bases-cards-item-property-name, .bases-cards-property-name) {
+    font-size: 0.78em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.postage-cards .bases-cards-item:hover {
+    transform: translateY(-3px) rotate(1deg);
+}
+
+
+/* ═════════════════════════════════════════════════════════════
+   6. FOIL: collector cards with a rainbow edge and a holo shine
+   ═════════════════════════════════════════════════════════════ */
+
+.foil-cards .bases-cards-item {
+    overflow: hidden;
+    padding: 14px;
+
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    /* Plain face inside, rainbow conic gradient on the border */
+    background:
+        linear-gradient(var(--background-primary), var(--background-primary)) padding-box,
+        conic-gradient(
+            from var(--cc-angle),
+            var(--foil-1), var(--foil-2), var(--foil-3), var(--foil-4),
+            var(--foil-5), var(--foil-6), var(--foil-7), var(--foil-8),
+            var(--foil-1)
+        ) border-box;
+
+    box-shadow: 0 6px 14px -8px rgba(var(--cc-shadow-rgb), var(--cc-shadow-soft));
+
+    transition: transform 300ms var(--cc-ease), box-shadow 300ms var(--cc-ease);
+}
+
+/* Diagonal holographic sheen that sweeps across on hover */
+.foil-cards .bases-cards-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 30%,
+            color-mix(in srgb, var(--foil-sheen-1) 28%, transparent) 42%,
+            color-mix(in srgb, var(--foil-sheen-2) 28%, transparent) 50%,
+            color-mix(in srgb, var(--foil-sheen-3) 24%, transparent) 58%,
+            transparent 70%
+        );
+    background-size: 260% 100%;
+    background-position: 120% 0;
+    opacity: 0;
+
+    transition: background-position 800ms var(--cc-ease), opacity 300ms ease;
+    pointer-events: none;
+}
+
+.foil-cards .bases-cards-item:hover {
+    transform: perspective(700px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
+    box-shadow: 0 18px 28px -12px rgba(var(--cc-shadow-rgb), var(--cc-shadow-lift));
+    animation: cc-foil-spin 4s linear infinite;
+}
+
+.foil-cards .bases-cards-item:hover::after {
+    opacity: 1;
+    background-position: -20% 0;
+}
+
+/* Title with a rainbow underline */
+.foil-cards .bases-cards-item :is(.bases-cards-item-title, .bases-cards-label) {
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(
+        90deg,
+        var(--foil-1), var(--foil-2), var(--foil-3), var(--foil-4),
+        var(--foil-5), var(--foil-6), var(--foil-7), var(--foil-8)
+    ) 1;
+
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.foil-cards .bases-cards-item :is(.bases-cards-item-property, .bases-cards-property) {
+    padding-top: 5px;
+    font-size: 0.86em;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   7. TABLE LAYOUTS
+   ═════════════════════════════════════════════════════════════ */
+
+.ledger-table {
+    --bases-table-container-border-width: 1px;
+    --bases-table-container-border-radius: 0;
+    --bases-table-header-background: var(--background-primary);
+    --bases-table-header-color: var(--color-green);
+    --bases-table-header-weight: 700;
+    --bases-table-border-color: color-mix(in srgb, var(--color-green) 30%, var(--background-modifier-border));
+    --bases-table-column-border-width: 0;
+    --bases-table-row-border-width: 1px;
+    --bases-table-row-background-hover: color-mix(in srgb, var(--color-green) 12%, var(--background-primary));
+}
+
+.ledger-table .bases-thead {
+    border-block: 3px double var(--color-green);
+}
+
+.ledger-table .bases-table-header-label {
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+}
+
+.ledger-table .bases-tbody .bases-tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--color-green) 9%, var(--background-primary));
+}
+
+.ledger-table .bases-tbody .bases-td:has(.bases-rendered-value[data-property-type="number"]) {
+    justify-content: flex-end;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.accent-table {
+    --bases-table-container-border-width: 1px;
+    --bases-table-container-border-radius: var(--radius-m);
+    --bases-table-header-background: var(--interactive-accent);
+    --bases-table-header-color: var(--text-on-accent, var(--background-primary));
+    --bases-table-header-weight: 700;
+    --bases-table-border-color: var(--background-modifier-border);
+    --bases-table-column-border-width: 1px;
+    --bases-table-row-border-width: 1px;
+}
+
+.accent-table .bases-tbody .bases-tr>.bases-td:first-child {
+    font-weight: 700;
+}
+
+
+/* ── Respect reduced-motion preferences ────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.polaroid-cards, .sticky-cards, .ticket-cards, .index-cards, .postage-cards, .foil-cards) .bases-cards-item,
+    :is(.polaroid-cards, .sticky-cards, .ticket-cards, .index-cards, .postage-cards, .foil-cards) .bases-cards-item::after {
+        transition: none;
+        animation: none !important;
+    }
 }

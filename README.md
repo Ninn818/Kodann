@@ -50,16 +50,21 @@ cssclasses:
 
 The `cssjournal` class styles the note and any embedded Bases card view, including a numbered card grid, framed images, and italic captions. It also styles tables in that note. Other notes are unchanged.
 
-## Bases Card Styles
+## Bases Card and Table Styles
 
-Kodann includes optional styles for Obsidian Bases card views. Add the desired class to the view's **CSS classes** field in the Bases view configuration:
+Kodann includes optional styles for Obsidian Bases card and table views. Add the desired class to the view's **CSS classes** field in the Bases view configuration:
 
 | CSS class | Style |
 | --- | --- |
 | `hide-bases-header` | Hides the Bases header, toolbar, metadata container, and pagination in Reading view; they remain visible while editing. |
-| `polaroid-cards` | Slightly rotated photo cards with a centered title and hover lift. |
-| `library-cards` | Ruled catalog cards with an accent-color edge and compact property labels. |
-| `g` | Stationery cards with a dashed stamp-like border and inset frame. |
+| `polaroid-cards` | Slightly rotated photo cards with textured washi tape and a centered caption. |
+| `sticky-cards` | Rotated note cards with push pins and folded corners. |
+| `ticket-cards` | Perforated ticket cards with numbered stubs. |
+| `index-cards` | Ruled catalog cards with a margin line and stacked-paper effect. |
+| `postage-cards` | Perforated stamp cards with a printed frame and postmark. |
+| `foil-cards` | Cards with a rainbow edge and animated holographic sheen. |
+| `ledger-table` | Accounting-book table with a double-ruled green header, green row striping, small-caps labels, and right-aligned tabular numbers. |
+| `accent-table` | Table with an accent-color header, full grid, rounded frame, and bold first column. |
 
 These classes only affect the Bases view where they are applied.
 
@@ -78,7 +83,7 @@ For upstream AnuPpuccin discussions and community snippets, visit [the original 
 ### Custom palette
 
 <p align="center"> <img src="assets/gh-colorscheme-preview.webp"> </p>
-The theme includes 14 built-in flavors across seven palette families, including Botanical, a parchment-and-olive palette, and Etching, an antique paper-and-ink palette. More colors are available through the <a href="https://github.com/Ninn818/Kodann/blob/main/snippets/extended-colorschemes.css">extended colorschemes</a> snippet. Palette colors are integrated throughout the interface, including callouts and other UI elements.
+The theme includes 16 built-in flavors across eight palette families, including Botanical, a parchment-and-olive palette; Etching, an antique paper-and-ink palette; and Tessera, with cream and cool taupe backgrounds and pastel accents. More colors are available through the <a href="https://github.com/Ninn818/Kodann/blob/main/snippets/extended-colorschemes.css">extended colorschemes</a> snippet. Palette colors are integrated throughout the interface, including callouts and other UI elements.
 
 ### Layouts
 
@@ -90,6 +95,7 @@ Kodann currently supports 2 layout variants.
 
 The theme comes with a toggleable rainbow folder snippet which color-codes your folders as per their order in the filesystem.<br>
 It's great if you need to easily distinguish between folders or if you want to make your vault look a bit prettier (Both in my case :P)<br>
+Tessera has its own cooler rainbow cycle, starting with blue and purple accents before moving through green and warmer hues.
 
 <p align="center"> <img src="assets/gh-rainbow-preview.webp"> </p>
 
@@ -198,6 +204,7 @@ Markdown embeds have an alternate styling with an animated variant which can be 
 | Blueberry & Creme                                         | Yes        | Yes       | Custom palette; the light flavor adds a lace-framed callout style.                                                          |
 | Botanical                                                 | Yes        | Yes       | Custom parchment, rose, and olive palette.                                                                                  |
 | Etching                                                   | Yes        | Yes       | Custom antique parchment-and-ink palette.                                                                                   |
+| Tessera                                                   | Yes        | Yes       | Custom cream and cool taupe backgrounds with pastel accents.                                                                |
 | Kawaii                                                    | Yes        | Yes       | Custom palette.                                                                                                             |
 | Overcast Clouds                                           | Yes        | Yes       | Custom palette.                                                                                                             |
 | [Solarized](https://github.com/altercation/solarized)     | Yes        | Yes       | -                                                                                                                           |

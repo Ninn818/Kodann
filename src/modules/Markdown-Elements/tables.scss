@@ -426,3 +426,75 @@ $table-styling: th-highlight, row-alt, col-alt, full, checkered;
         }
     }
 }
+
+
+.theme-light.ctp-tessera-light,
+.theme-dark.ctp-tessera-dark {
+  .markdown-rendered table,
+  .markdown-source-view.mod-cm6 .cm-table-widget table {
+    --tt-grout: rgba(var(--ctp-overlay0), 0.45);
+    --tt-radius: 6px;
+
+    width: auto;
+    max-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--tt-grout);
+    border-radius: var(--tt-radius);
+
+    background-color: rgba(var(--ctp-mantle), 0.6);
+    overflow: hidden;
+
+    // ── Header: a darker stone tile, terracotta line beneath ──
+    th {
+      padding: 0.5rem 0.9rem;
+
+      border: 0;
+      border-bottom: 2px solid rgba(var(--ctp-red), 0.55);
+      border-right: 1px solid var(--tt-grout);
+
+      background-color: rgba(var(--ctp-surface1), 0.9);
+      color: rgb(var(--ctp-text));
+
+      font-size: 0.82em;
+      font-weight: 650;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    // ── Cells: grout lines between rows and columns ───────────
+    td {
+      padding: 0.45rem 0.9rem;
+
+      border: 0;
+      border-bottom: 1px solid var(--tt-grout);
+      border-right: 1px solid var(--tt-grout);
+
+      color: rgb(var(--ctp-subtext1));
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    // ── Alternating tiles ─────────────────────────────────────
+    tbody tr:nth-child(even) td {
+      background-color: rgba(var(--ctp-surface0), 0.7);
+    }
+
+    // ── Sage hover ────────────────────────────────────────────
+    tbody tr:hover td {
+      background-color: rgba(var(--ctp-green), 0.16);
+      color: rgb(var(--ctp-text));
+    }
+  }
+}

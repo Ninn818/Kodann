@@ -1,0 +1,38 @@
+
+$theme-tessera-light: (
+  // Accents: one family of muted, earthy tones, deep enough to read
+  // as text on cream (the pale pink and sky now sit at readable depth)
+  ctp-rosewater: #B97A77,
+  ctp-flamingo: #B8737A,
+  ctp-pink: #CC7F96,       // was #F7C8D3, too pale for text on cream
+  ctp-mauve: #8A6E80,
+  ctp-red: #A64E4E,
+  ctp-maroon: #87413C,
+  ctp-peach: #B96F4C,
+  ctp-yellow: #A67F43,
+  ctp-green: #6E8A58,      // shifted toward the sage in the swatch
+  ctp-teal: #5A8A84,
+  ctp-sky: #6BA6B4,        // was #CFE1E2, which is the surface0 tint
+  ctp-sapphire: #5A8FA0,
+  ctp-blue: #5F86A0,       // truer slate blue, distinct from teal
+  ctp-lavender: #9783A0,
+
+  ctp-text: #341F1A,
+  ctp-subtext1: #59413B,
+  ctp-subtext0: #795F57,
+
+  ctp-overlay2: #8E776E,
+  ctp-overlay1: #AA9389,
+  ctp-overlay0: #C7B4A9,
+
+  ctp-surface2: #9AB8BA,
+  ctp-surface1: #B7D0D1,
+  ctp-surface0: #CFE1E2,
+
+  ctp-base: #FFF8E7,
+  ctp-mantle: #F4EBDD,
+  ctp-crust: #E7DCCD,
+
+  theme-mode: "light",
+  theme-name: "tessera-light",
+);

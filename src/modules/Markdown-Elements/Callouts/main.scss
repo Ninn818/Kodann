@@ -941,6 +941,348 @@
         opacity: 0.64;
     }
 }
+
+// Tessera callouts
+$tessera-callout: '.callout:not([data-callout-metadata*="revert"]):not([data-callout="blank-container"]):not([data-callout="multi-column"])';
+
+// Brick-bond grout lines (used as a mask, so only the alpha matters)
+$tessera-grout-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='36'%3E%3Cpath d='M0 .5h52M0 18.5h52M.5 0v18M26.5 0v18M13.5 18v18M39.5 18v18' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+
+// Gecko footprint: palm pad plus five fanned toes with round tips
+$tessera-foot-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%23000' stroke-width='3' stroke-linecap='round' fill='none'%3E%3Cpath d='M20 27L6 14M20 27L12 8M20 27L20 5M20 27L28 8M20 27L34 14'/%3E%3C/g%3E%3Ccircle cx='20' cy='29' r='7'/%3E%3Ccircle cx='5' cy='13' r='3.2'/%3E%3Ccircle cx='11' cy='7' r='3.2'/%3E%3Ccircle cx='20' cy='4' r='3.2'/%3E%3Ccircle cx='29' cy='7' r='3.2'/%3E%3Ccircle cx='35' cy='13' r='3.2'/%3E%3C/svg%3E");
+
+// Callout type → accent from the palette
+$tessera-callout-colors: (
+  "note": "blue",
+  "abstract": "lavender",
+  "summary": "lavender",
+  "tldr": "lavender",
+  "info": "sky",
+  "todo": "sapphire",
+  "tip": "teal",
+  "hint": "teal",
+  "important": "pink",
+  "success": "green",
+  "check": "green",
+  "done": "green",
+  "question": "mauve",
+  "help": "mauve",
+  "faq": "mauve",
+  "warning": "peach",
+  "caution": "peach",
+  "attention": "peach",
+  "failure": "maroon",
+  "fail": "maroon",
+  "missing": "maroon",
+  "danger": "red",
+  "error": "red",
+  "bug": "flamingo",
+  "example": "yellow",
+  "quote": "overlay1",
+  "cite": "overlay1",
+);
+
+
+// ═════════════════════════════════════════════════════════════
+// Structure (shared by light and dark)
+// ═════════════════════════════════════════════════════════════
+
+.theme-light.ctp-tessera-light,
+.theme-dark.ctp-tessera-dark {
+  #{$tessera-callout} {
+    --tc-ring: 5px;
+    --tc-chamfer: 9px;
+
+    // The three tile colors used in the border ring and the loose tiles
+    --tc-tile-1: rgba(var(--callout-color), var(--tc-tile-1-a));
+    --tc-tile-2: rgba(var(--callout-color), var(--tc-tile-2-a));
+    --tc-tile-3: rgba(var(--ctp-overlay0), var(--tc-tile-3-a));
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: calc(var(--tc-ring) + 0.6rem) calc(var(--tc-ring) + 0.75rem) calc(var(--tc-ring) + 0.7rem);
+
+    border: 0;
+    border-radius: 6px;
+    mix-blend-mode: normal;
+
+    background-color: var(--tc-bg);
+    background-image: linear-gradient(
+      rgba(var(--callout-color), var(--tc-tint)),
+      rgba(var(--callout-color), var(--tc-tint))
+    );
+
+    // A tile has thickness: hard lip underneath, soft shadow below that
+    box-shadow:
+      0 2px 0 var(--tc-lip),
+      0 10px 18px -12px var(--tc-drop);
+
+    // ── Grout lines ───────────────────────────────────────────
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+
+      background: var(--tc-grout);
+
+      -webkit-mask-image: $tessera-grout-mask;
+      mask-image: $tessera-grout-mask;
+      -webkit-mask-size: 52px 36px;
+      mask-size: 52px 36px;
+      -webkit-mask-position: 3px 2px;
+      mask-position: 3px 2px;
+    }
+
+    // ── Border ring of irregular tiles ────────────────────────
+    // Four strips of tiles in varying widths and colors; the
+    // transparent stops are the grout gaps.
+    &::after {
+      $strip-h: repeating-linear-gradient(
+        90deg,
+        var(--tc-tile-1) 0 9px,
+        transparent 9px 11px,
+        var(--tc-tile-2) 11px 22px,
+        transparent 22px 24px,
+        var(--tc-tile-1) 24px 31px,
+        transparent 31px 33px,
+        var(--tc-tile-3) 33px 42px,
+        transparent 42px 44px
+      );
+      $strip-h-rev: repeating-linear-gradient(
+        270deg,
+        var(--tc-tile-2) 0 8px,
+        transparent 8px 10px,
+        var(--tc-tile-1) 10px 23px,
+        transparent 23px 25px,
+        var(--tc-tile-3) 25px 33px,
+        transparent 33px 35px,
+        var(--tc-tile-1) 35px 44px,
+        transparent 44px 46px
+      );
+      $strip-v: repeating-linear-gradient(
+        180deg,
+        var(--tc-tile-2) 0 10px,
+        transparent 10px 12px,
+        var(--tc-tile-1) 12px 21px,
+        transparent 21px 23px,
+        var(--tc-tile-3) 23px 33px,
+        transparent 33px 35px,
+        var(--tc-tile-1) 35px 42px,
+        transparent 42px 44px
+      );
+      $strip-v-rev: repeating-linear-gradient(
+        0deg,
+        var(--tc-tile-1) 0 11px,
+        transparent 11px 13px,
+        var(--tc-tile-3) 13px 20px,
+        transparent 20px 22px,
+        var(--tc-tile-2) 22px 33px,
+        transparent 33px 35px,
+        var(--tc-tile-1) 35px 44px,
+        transparent 44px 46px
+      );
+
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: inherit;
+
+      background-image: $strip-h, $strip-h-rev, $strip-v, $strip-v-rev;
+      background-repeat: no-repeat;
+      background-size:
+        100% var(--tc-ring),
+        100% var(--tc-ring),
+        var(--tc-ring) calc(100% - (var(--tc-ring) * 2)),
+        var(--tc-ring) calc(100% - (var(--tc-ring) * 2));
+      background-position:
+        0 0,
+        0 100%,
+        0 var(--tc-ring),
+        100% var(--tc-ring);
+    }
+
+    // ── Title: chamfered, engraved plaque ─────────────────────
+    > .callout-title {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+
+      margin: 0 0 0.55rem;
+      padding: 0.42rem 1.1rem 0.42rem 0.95rem;
+
+      // Cut-tile corners
+      clip-path: polygon(
+        var(--tc-chamfer) 0,
+        calc(100% - var(--tc-chamfer)) 0,
+        100% var(--tc-chamfer),
+        100% calc(100% - var(--tc-chamfer)),
+        calc(100% - var(--tc-chamfer)) 100%,
+        var(--tc-chamfer) 100%,
+        0 calc(100% - var(--tc-chamfer)),
+        0 var(--tc-chamfer)
+      );
+
+      background-image: linear-gradient(
+        135deg,
+        rgba(var(--callout-color), calc(var(--tc-title-a) + 0.08)),
+        rgba(var(--callout-color), var(--tc-title-a))
+      );
+
+      .callout-icon {
+        flex: 0 0 auto;
+        color: rgb(var(--callout-color));
+      }
+
+      .callout-title-inner {
+        color: rgb(var(--ctp-text));
+
+        font-size: 0.8em;
+        font-weight: 650;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+
+        // Engraved into the stone
+        text-shadow: var(--tc-etch);
+      }
+
+      .callout-fold {
+        flex: 0 0 auto;
+        margin-left: auto;
+        color: rgb(var(--ctp-subtext0));
+      }
+
+      // Three loose tesserae, slightly rotated, like spilled tiles
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 1.1rem;
+
+        width: 6px;
+        height: 6px;
+
+        background: var(--tc-tile-1);
+        box-shadow:
+          9px -4px 0 -1px var(--tc-tile-2),
+          18px 2px 0 0 var(--tc-tile-3);
+
+        transform: translateY(-50%) rotate(8deg);
+        pointer-events: none;
+      }
+    }
+
+    // Keep the loose tiles clear of the fold chevron
+    &.is-collapsible > .callout-title::after {
+      right: 2.6rem;
+    }
+
+    // ── Content ───────────────────────────────────────────────
+    > .callout-content {
+      position: relative;
+      z-index: 2;
+
+      padding: 0.3rem 0.35rem 0.1rem;
+      color: rgb(var(--ctp-subtext1));
+
+      // Terracotta gecko footprint pressed into the corner
+      &::after {
+        content: "";
+        position: absolute;
+        right: -0.35rem;
+        bottom: -0.55rem;
+
+        width: 34px;
+        height: 34px;
+
+        background: rgba(var(--ctp-red), var(--tc-foot-a));
+
+        -webkit-mask-image: $tessera-foot-mask;
+        mask-image: $tessera-foot-mask;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+
+        transform: rotate(-18deg);
+        pointer-events: none;
+      }
+    }
+
+    // Nested callouts stay quiet: no footprint inside another callout
+    .callout > .callout-content::after {
+      display: none;
+    }
+
+    // ── Palette accent per callout type ───────────────────────
+    @each $type, $accent in $tessera-callout-colors {
+      &[data-callout="#{$type}"] {
+        --callout-color: var(--ctp-#{$accent});
+      }
+    }
+  }
+}
+
+
+// ═════════════════════════════════════════════════════════════
+// Light: ivory travertine, ink-dark text, soft engraving
+// ═════════════════════════════════════════════════════════════
+
+.theme-light.ctp-tessera-light {
+  #{$tessera-callout} {
+    --tc-bg: rgba(var(--ctp-mantle), 0.92);
+    --tc-tint: 0.09;
+
+    --tc-grout: rgba(var(--ctp-overlay0), 0.5);
+    --tc-lip: rgba(var(--ctp-overlay0), 0.5);
+    --tc-drop: rgba(var(--ctp-crust), 0.9);
+
+    --tc-tile-1-a: 0.78;
+    --tc-tile-2-a: 0.48;
+    --tc-tile-3-a: 0.6;
+
+    --tc-title-a: 0.2;
+    --tc-foot-a: 0.2;
+
+    // Light catches the lower edge of each engraved letter
+    --tc-etch: 0 1px 0 rgba(var(--ctp-base), 0.9);
+  }
+}
+
+
+// ═════════════════════════════════════════════════════════════
+// Dark: black-green stone, ivory text, deep-cut engraving
+// ═════════════════════════════════════════════════════════════
+
+.theme-dark.ctp-tessera-dark {
+  #{$tessera-callout} {
+    --tc-bg: rgba(var(--ctp-mantle), 0.94);
+    --tc-tint: 0.11;
+
+    --tc-grout: rgba(var(--ctp-overlay0), 0.32);
+    --tc-lip: rgba(0, 0, 0, 0.42);
+    --tc-drop: rgba(0, 0, 0, 0.5);
+
+    --tc-tile-1-a: 0.7;
+    --tc-tile-2-a: 0.4;
+    --tc-tile-3-a: 0.5;
+
+    --tc-title-a: 0.18;
+    --tc-foot-a: 0.24;
+
+    // Shadow sits in the top of each cut letter
+    --tc-etch: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  }
+}
+
 @import "styles/block.scss";
 @import "styles/sleek.scss";
 @import "styles/lacey-frame.scss";

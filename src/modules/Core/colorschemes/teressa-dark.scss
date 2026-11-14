@@ -1,0 +1,38 @@
+
+$theme-tessera-dark: (
+  // Accents: soft pastels at an even lightness. Blues are spread
+  // across more distinct steps so light blue has real presence.
+  ctp-rosewater: #F0BDB5,
+  ctp-flamingo: #E79F9A,
+  ctp-pink: #F7C8D3,
+  ctp-mauve: #C4A7BC,
+  ctp-red: #F0897F,
+  ctp-maroon: #D56F74,
+  ctp-peach: #E5A37E,
+  ctp-yellow: #E8CA8A,
+  ctp-green: #B1C99C,
+  ctp-teal: #92C7BE,
+  ctp-sky: #D2E6EA,        // lightest blue
+  ctp-sapphire: #8FC1D0,   // most saturated blue
+  ctp-blue: #A5CBE0,       // true light blue
+  ctp-lavender: #C8BEDB,   // leans blue to bridge into the blues
+  ctp-text: #FFF8E7,
+  ctp-subtext1: #E8DEC9,
+  ctp-subtext0: #C5D5D6,
+  ctp-overlay2: #BDCBCB,
+  ctp-overlay1: #A8B7B8,
+  ctp-overlay0: #93A1A3,
+  ctp-surface2: #7C8C92,
+  ctp-surface1: #6A6F72,
+  ctp-surface0: #625F5C,
+  ctp-base: #5C544F,
+  ctp-mantle: #534C47,
+  ctp-crust: #4B4540,
+  theme-mode: "dark",
+  theme-name: "tessera-dark",
+);
+
+$themes: (
+  "tessera-light": $theme-tessera-light,
+  "tessera-dark": $theme-tessera-dark,
+);

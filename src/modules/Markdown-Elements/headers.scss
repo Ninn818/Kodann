@@ -148,7 +148,25 @@
     --h5-color: #caecfb;
     --h6-color: #e5ddfc;
 }
+.theme-light.ctp-tessera-light .app-container,
+.theme-light.ctp-tessera-light .print {
+    --h1-color: #7a635c; // grounding brown
+    --h2-color: #8da875; // deep sage
+    --h3-color: #c77c8b; // dusty rose
+    --h4-color: #7295ae; // slow blue
+    --h5-color: #b49f70; // warm tan
+    --h6-color: #7da29b; // sage-blue
+}
 
+.theme-dark.ctp-tessera-dark .app-container,
+.theme-dark.ctp-tessera-dark .print {
+    --h1-color: rgb(var(--ctp-text));
+    --h2-color: rgb(var(--ctp-pink));
+    --h3-color: rgb(var(--ctp-green));
+    --h4-color: rgb(var(--ctp-sky));
+    --h5-color: rgb(var(--ctp-yellow));
+    --h6-color: rgb(var(--ctp-sapphire));
+}
 // Custom header font
 
 $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
