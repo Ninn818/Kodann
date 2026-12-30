@@ -1321,42 +1321,12 @@ $pinky-promise-grain-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   );
 }
 
-// Callout type → palette accent
-$pinky-promise-callout-colors: (
-  "note": "blue",
-  "abstract": "lavender",
-  "summary": "lavender",
-  "tldr": "lavender",
-  "info": "sapphire",
-  "todo": "sky",
-  "tip": "green",
-  "hint": "green",
-  "important": "pink",
-  "success": "teal",
-  "check": "teal",
-  "done": "teal",
-  "question": "mauve",
-  "help": "mauve",
-  "faq": "mauve",
-  "warning": "yellow",
-  "caution": "yellow",
-  "attention": "yellow",
-  "failure": "maroon",
-  "fail": "maroon",
-  "missing": "maroon",
-  "danger": "red",
-  "error": "red",
-  "bug": "flamingo",
-  "example": "peach",
-  "quote": "overlay1",
-  "cite": "overlay1",
-);
-
 // ── Structure (shared by light and dark) ─────────────────────
 
 .theme-light.ctp-pinky-promise-light,
 .theme-dark.ctp-pinky-promise-dark {
   #{$pinky-promise-callout} {
+    --callout-color: var(--ctp-pink);
     position: relative;
     overflow: hidden;
     isolation: isolate;
@@ -1397,7 +1367,7 @@ $pinky-promise-callout-colors: (
       width: 46px;
       height: 29px;
 
-      background: rgba(var(--ctp-red), var(--pc-sprout));
+      background: rgba(var(--ctp-pink), var(--pc-sprout));
       -webkit-mask: $pinky-promise-sprout center / contain no-repeat;
       mask: $pinky-promise-sprout center / contain no-repeat;
 
@@ -1493,12 +1463,6 @@ $pinky-promise-callout-colors: (
       display: none;
     }
 
-    // ── Palette accent per callout type ─────────────────────
-    @each $type, $accent in $pinky-promise-callout-colors {
-      &[data-callout="#{$type}"] {
-        --callout-color: var(--ctp-#{$accent});
-      }
-    }
   }
 }
 

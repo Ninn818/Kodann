@@ -5517,6 +5517,7 @@ Support me: https://buymeacoffee.com/AnubisNekhet
 
 .theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column]),
 .theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column]) {
+  --callout-color: var(--ctp-pink);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -5537,7 +5538,7 @@ Support me: https://buymeacoffee.com/AnubisNekhet
   z-index: 1;
   width: 46px;
   height: 29px;
-  background: rgba(var(--ctp-red), var(--pc-sprout));
+  background: rgba(var(--ctp-pink), var(--pc-sprout));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M3 27C14 29 16 12 27 14S36 7 40 8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M40 8C36 1 46 0 46 6C46 10 41 11 40 8Z'/%3E%3Cpath d='M27 14C22 9 29 4 33 8C35 11 30 15 27 14Z'/%3E%3C/svg%3E") center/contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M3 27C14 29 16 12 27 14S36 7 40 8' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M40 8C36 1 46 0 46 6C46 10 41 11 40 8Z'/%3E%3Cpath d='M27 14C22 9 29 4 33 8C35 11 30 15 27 14Z'/%3E%3C/svg%3E") center/contain no-repeat;
   transform: rotate(8deg);
@@ -5612,114 +5613,6 @@ Support me: https://buymeacoffee.com/AnubisNekhet
 .theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column]) .callout::before,
 .theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column]) .callout::after {
   display: none;
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=note],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=note] {
-  --callout-color: var(--ctp-blue);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=abstract],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=abstract] {
-  --callout-color: var(--ctp-lavender);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=summary],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=summary] {
-  --callout-color: var(--ctp-lavender);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=tldr],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=tldr] {
-  --callout-color: var(--ctp-lavender);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=info],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=info] {
-  --callout-color: var(--ctp-sapphire);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=todo],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=todo] {
-  --callout-color: var(--ctp-sky);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=tip],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=tip] {
-  --callout-color: var(--ctp-green);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=hint],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=hint] {
-  --callout-color: var(--ctp-green);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=important],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=important] {
-  --callout-color: var(--ctp-pink);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=success],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=success] {
-  --callout-color: var(--ctp-teal);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=check],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=check] {
-  --callout-color: var(--ctp-teal);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=done],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=done] {
-  --callout-color: var(--ctp-teal);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=question],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=question] {
-  --callout-color: var(--ctp-mauve);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=help],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=help] {
-  --callout-color: var(--ctp-mauve);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=faq],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=faq] {
-  --callout-color: var(--ctp-mauve);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=warning],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=warning] {
-  --callout-color: var(--ctp-yellow);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=caution],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=caution] {
-  --callout-color: var(--ctp-yellow);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=attention],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=attention] {
-  --callout-color: var(--ctp-yellow);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=failure],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=failure] {
-  --callout-color: var(--ctp-maroon);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=fail],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=fail] {
-  --callout-color: var(--ctp-maroon);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=missing],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=missing] {
-  --callout-color: var(--ctp-maroon);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=danger],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=danger] {
-  --callout-color: var(--ctp-red);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=error],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=error] {
-  --callout-color: var(--ctp-red);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=bug],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=bug] {
-  --callout-color: var(--ctp-flamingo);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=example],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=example] {
-  --callout-color: var(--ctp-peach);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=quote],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=quote] {
-  --callout-color: var(--ctp-overlay1);
-}
-.theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=cite],
-.theme-dark.ctp-pinky-promise-dark .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column])[data-callout=cite] {
-  --callout-color: var(--ctp-overlay1);
 }
 
 .theme-light.ctp-pinky-promise-light .callout:not([data-callout-metadata*=revert]):not([data-callout=blank-container]):not([data-callout=multi-column]) {
@@ -6158,9 +6051,7 @@ Support me: https://buymeacoffee.com/AnubisNekhet
 }
 
 body.theme-light.ctp-dew-light .markdown-rendered blockquote,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote {
   position: relative;
   margin-block: 0.9em;
   margin-inline: 0;
@@ -6172,21 +6063,15 @@ body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote {
   background-image: linear-gradient(105deg, rgba(var(--ctp-teal), 0.13), rgba(var(--ctp-blue), 0.07) 55%, rgba(var(--ctp-pink), 0.08));
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote > p:first-child,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote > p:first-child,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote > p:first-child,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote > p:first-child {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote > p:first-child {
   margin-top: 0;
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote > p:last-child,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote > p:last-child,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote > p:last-child,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote > p:last-child {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote > p:last-child {
   margin-bottom: 0;
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote::before,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote::before,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote::before,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::before {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote::before {
   content: "";
   position: absolute;
   left: 0.95em;
@@ -6197,9 +6082,7 @@ body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::before {
   pointer-events: none;
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote::after,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote::after,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote::after,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::after {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote::after {
   content: "";
   position: absolute;
   left: calc(0.95em - 3.25px);
@@ -6211,22 +6094,45 @@ body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::after {
   pointer-events: none;
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote blockquote,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote blockquote,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote blockquote {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote {
   margin-block: 0.6em;
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote blockquote::before,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote::before,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote blockquote::before,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote blockquote::before {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote::before {
   background: linear-gradient(transparent, rgba(var(--ctp-pink), 0.75));
 }
 body.theme-light.ctp-dew-light .markdown-rendered blockquote blockquote::after,
-body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote::after,
-body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote blockquote::after,
-body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote blockquote::after {
+body.theme-dark.ctp-dew-dark .markdown-rendered blockquote blockquote::after {
   background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95) 0 1px, rgba(var(--ctp-pink), 0.6) 2px, rgba(var(--ctp-pink), 0.95) 4px);
+}
+
+body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote {
+  margin-block: 0.9em;
+  margin-inline: 0;
+  padding: 0.75em 1em;
+  border: 0;
+  border-left: 4px solid rgba(var(--ctp-pink), 0.8);
+  border-radius: 8px;
+  color: rgb(var(--ctp-subtext1));
+  background: linear-gradient(90deg, rgba(var(--ctp-pink), 0.16), rgba(var(--ctp-rosewater), 0.08) 70%, transparent);
+}
+body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote::before, body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote::after,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::before,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote::after {
+  content: none;
+}
+body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote > p:first-child,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote > p:first-child {
+  margin-top: 0;
+}
+body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote > p:last-child,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote > p:last-child {
+  margin-bottom: 0;
+}
+body.theme-light.ctp-pinky-promise-light .markdown-rendered blockquote blockquote,
+body.theme-dark.ctp-pinky-promise-dark .markdown-rendered blockquote blockquote {
+  margin-block: 0.6em;
 }
 
 /*-Decorations for bold and italics-*/

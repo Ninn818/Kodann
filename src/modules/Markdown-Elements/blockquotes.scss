@@ -7,9 +7,7 @@
 // Dew blockquotes: a soft pool of mist, a fine stem, one drop at its tip
 
 body.theme-light.ctp-dew-light,
-body.theme-dark.ctp-dew-dark,
-body.theme-light.ctp-pinky-promise-light,
-body.theme-dark.ctp-pinky-promise-dark {
+body.theme-dark.ctp-dew-dark {
   .markdown-rendered blockquote {
     position: relative;
     margin-block: 0.9em;
@@ -75,5 +73,37 @@ body.theme-dark.ctp-pinky-promise-dark {
       }
     }
 
+  }
+}
+
+// Pinky Promise blockquotes: a simple blush wash with a solid pink edge
+body.theme-light.ctp-pinky-promise-light,
+body.theme-dark.ctp-pinky-promise-dark {
+  .markdown-rendered blockquote {
+    margin-block: 0.9em;
+    margin-inline: 0;
+    padding: 0.75em 1em;
+
+    border: 0;
+    border-left: 4px solid rgba(var(--ctp-pink), 0.8);
+    border-radius: 8px;
+
+    color: rgb(var(--ctp-subtext1));
+    background: linear-gradient(90deg,
+      rgba(var(--ctp-pink), 0.16),
+      rgba(var(--ctp-rosewater), 0.08) 70%,
+      transparent);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    > p:first-child { margin-top: 0; }
+    > p:last-child { margin-bottom: 0; }
+
+    blockquote {
+      margin-block: 0.6em;
+    }
   }
 }
