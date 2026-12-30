@@ -1,0 +1,37 @@
+// Dew Light: cool mist, green foliage and soft rose petals
+$theme-dew-light: (
+  // Accent choices also color bold, italic, and highlighted text.
+  ctp-rosewater: #A65F7F,   // cool berry rose
+  ctp-flamingo: #A64F7A,    // deeper petal pink
+  ctp-pink: #A84D8D,        // rose-pink accent and Obsidian's pink color
+  ctp-mauve: #7D6490,       // soft orchid violet
+  ctp-red: #A24669,         // error text and notices; rose leaf edge
+  ctp-maroon: #80405B,      // deep berry accent
+  ctp-peach: #986176,       // cool coral accent and Obsidian's orange color
+  ctp-yellow: #767447,      // warning color and text highlights; cool pollen
+  ctp-green: #4D7965,       // success text and notices; wet foliage
+  ctp-teal: #34786F,        // cool dew teal
+  ctp-sky: #3E728B,         // cyan accent and misty blue
+  ctp-sapphire: #3F6F96,    // blue-green accent
+  ctp-blue: #4C689A,        // links and Obsidian's blue color; fog blue
+  ctp-lavender: #6C74A5,    // softened violet-blue accent
+
+  ctp-text: #2C3F48,        // primary note text and high-contrast icons
+  ctp-subtext1: #4C606B,    // secondary text
+  ctp-subtext0: #687984,    // faint text and subdued labels
+
+  ctp-overlay2: #7C9099,    // muted text and subtle overlay details
+  ctp-overlay1: #9FADB8,    // mid-tone borders and separators
+  ctp-overlay0: #2d72a4,    // subtle borders and indentation guides
+
+  ctp-surface2: #c8a9ca,    // raised controls and strongest surface borders
+  ctp-surface1: #C4D3DD,    // interactive hover surfaces and borders
+  ctp-surface0: #DCE5EB,    // controls, modal borders, and light surface tint
+
+  ctp-base: #F2F6F8,        // primary note/editor background (base layer)
+  ctp-mantle: #E7EEF2,      // secondary panes and sidebars (middle layer)
+  ctp-crust: #E1E8EF,       // deepest backgrounds, forms, and shadows
+
+  theme-mode: "light",
+  theme-name: "dew-light",
+);

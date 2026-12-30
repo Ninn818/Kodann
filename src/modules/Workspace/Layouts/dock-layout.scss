@@ -1,0 +1,322 @@
+//--------------------------
+// Dock layout
+// Flush, edge-to-edge panes with no cards, gaps or frame.
+// The tab bar moves to the BOTTOM of each editor group and becomes a
+// floating pill. The active pane is marked by a thin accent line on top.
+// Sidebars become quiet rails separated by hairlines only.
+//
+// Enable with: body.anp-dock
+//--------------------------
+
+// ---------- SCSS helpers ----------
+
+$pill-radius: 999px;
+$transition-fast: 120ms ease;
+$transition-slow: 150ms ease;
+
+@mixin flat-surface($bg) {
+    background-color: $bg;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+// ---------- Layout ----------
+
+body.anp-dock {
+    --anp-dock-bg: var(--background-primary);
+    --anp-dock-rail: var(--background-secondary);
+    --anp-dock-line: var(--background-modifier-border);
+    --anp-dock-pill-bg: var(--background-primary);
+    --anp-dock-pill-offset: 14px;
+    --anp-dock-pill-height: 36px;
+    --anp-dock-accent-line: 2px;
+    --anp-dock-shadow: 0 6px 20px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    --divider-color: var(--anp-dock-line);
+    --divider-width: 1px;
+    --divider-width-hover: 3px;
+    --tab-container-background: var(--anp-dock-bg);
+    --ribbon-background: var(--anp-dock-rail);
+    --ribbon-background-collapsed: var(--anp-dock-rail);
+    --titlebar-background: var(--anp-dock-rail);
+    --titlebar-background-focused: var(--anp-dock-rail);
+
+    .horizontal-main-container {
+        background-color: var(--anp-dock-rail);
+    }
+
+    // ---------- Rails (sidebars + ribbon) ----------
+
+    .workspace-ribbon.mod-left,
+    .workspace-ribbon.mod-left.is-focused {
+        background-color: var(--anp-dock-rail);
+        border-right: 1px solid var(--anp-dock-line);
+    }
+
+    .workspace-ribbon.mod-left::before {
+        border-bottom: none;
+        background-color: transparent;
+    }
+
+    .workspace {
+        background-color: var(--anp-dock-bg);
+
+        .workspace-split.mod-left-split,
+        .workspace-split.mod-right-split {
+            background-color: var(--anp-dock-rail);
+
+            .workspace-tabs,
+            .workspace-tab-container,
+            .workspace-leaf,
+            .workspace-leaf-content {
+                @include flat-surface(var(--anp-dock-rail));
+            }
+
+            .nav-header,
+            .view-header {
+                border-bottom: none;
+                background-color: transparent;
+            }
+
+            // Sidebar tab headers: icons with an underline instead of a box
+            .workspace-tab-header-container {
+                background-color: var(--anp-dock-rail);
+                border-bottom: 1px solid var(--anp-dock-line);
+                padding: 0 8px;
+            }
+
+            .workspace-tab-header {
+                background-color: transparent;
+                border-radius: 0;
+                box-shadow: none;
+                position: relative;
+
+                &:not(.is-active):hover {
+                    background-color: var(--background-modifier-hover);
+                }
+
+                &.is-active::after {
+                    content: "";
+                    position: absolute;
+                    left: 20%;
+                    right: 20%;
+                    bottom: 0;
+                    height: var(--anp-dock-accent-line);
+                    background-color: var(--interactive-accent);
+                    border-radius: 2px 2px 0 0;
+                }
+            }
+        }
+
+        .workspace-split.mod-left-split {
+            border-right: 1px solid var(--anp-dock-line);
+        }
+
+        .workspace-split.mod-right-split {
+            border-left: 1px solid var(--anp-dock-line);
+        }
+
+        .workspace-sidedock-vault-profile {
+            background-color: var(--anp-dock-rail);
+            border-top: 1px solid var(--anp-dock-line);
+            border-radius: 0;
+        }
+    }
+
+    // ---------- Editor area: flush panes ----------
+
+    .workspace-split.mod-root {
+        &,
+        .workspace-split {
+            background-color: var(--anp-dock-bg);
+        }
+
+        .workspace-tabs {
+            background-color: var(--anp-dock-bg);
+            position: relative;
+        }
+
+        .workspace-leaf {
+            @include flat-surface(var(--anp-dock-bg));
+        }
+
+        // Active pane marker: a thin accent line across the top
+        .workspace-tab-container {
+            @include flat-surface(var(--anp-dock-bg));
+            position: relative;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: var(--anp-dock-accent-line);
+                background-color: transparent;
+                z-index: 4;
+                pointer-events: none;
+                transition: background-color $transition-slow;
+            }
+        }
+
+        .workspace-tabs.mod-active .workspace-tab-container::before {
+            background-color: var(--interactive-accent);
+        }
+
+        // Note title bar: quiet until you need it
+        .view-header {
+            background-color: transparent;
+            border-bottom: none;
+        }
+
+        .view-header-title-container {
+            opacity: 0.55;
+            transition: opacity $transition-slow;
+        }
+
+        .workspace-leaf:hover .view-header-title-container,
+        .workspace-leaf.mod-active .view-header-title-container {
+            opacity: 1;
+        }
+
+        // Room at the bottom so the pill never covers text
+        .markdown-source-view.mod-cm6 .cm-scroller,
+        .markdown-reading-view .markdown-preview-view {
+            padding-bottom: calc(var(--anp-dock-pill-height) + var(--anp-dock-pill-offset) * 2);
+        }
+    }
+
+    // ---------- The dock: floating pill tab bar at the bottom ----------
+
+    .workspace-split.mod-root .workspace-tabs.mod-top {
+        flex-direction: column-reverse;
+
+        .workspace-tab-header-container {
+            position: absolute;
+            bottom: var(--anp-dock-pill-offset);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            width: max-content;
+            max-width: calc(100% - 32px);
+            height: var(--anp-dock-pill-height);
+            padding: 3px;
+            gap: 2px;
+            border: 1px solid var(--anp-dock-line);
+            border-radius: $pill-radius;
+            background-color: var(--anp-dock-pill-bg);
+            box-shadow: var(--anp-dock-shadow);
+            overflow: hidden;
+
+            .clickable-icon {
+                border-radius: $pill-radius;
+            }
+        }
+
+        .workspace-tab-header-container-inner {
+            margin: 0;
+            gap: 2px;
+            align-items: center;
+        }
+
+        .workspace-tab-header {
+            height: 100%;
+            min-height: 0;
+            border: none;
+            border-radius: $pill-radius;
+            background-color: transparent;
+            box-shadow: none;
+            transition: background-color $transition-fast, color $transition-fast;
+
+            &::before,
+            &::after {
+                display: none;
+            }
+
+            &:not(.is-active):hover {
+                background-color: var(--background-modifier-hover);
+            }
+
+            &.is-active {
+                background-color: var(--interactive-accent);
+                color: var(--text-on-accent);
+
+                .workspace-tab-header-inner-title,
+                .workspace-tab-header-inner-icon {
+                    color: var(--text-on-accent);
+                }
+            }
+
+            // Close buttons only show on hover/active to keep the pill compact
+            .workspace-tab-header-inner-close-button {
+                opacity: 0;
+                transition: opacity $transition-fast;
+            }
+
+            &:hover .workspace-tab-header-inner-close-button,
+            &.is-active .workspace-tab-header-inner-close-button {
+                opacity: 1;
+            }
+        }
+
+        .workspace-tab-header-new-tab,
+        .workspace-tab-header-tab-list {
+            align-self: center;
+        }
+    }
+
+    // Stacked tabs: keep Obsidian's native behaviour, just flatten it
+    .workspace-tabs.mod-stacked {
+        .workspace-tab-header,
+        .workspace-leaf {
+            border-radius: 0;
+            box-shadow: none;
+        }
+    }
+
+    // ---------- Status bar: no strip, fades back ----------
+
+    .status-bar {
+        background-color: transparent;
+        border: none;
+        color: var(--text-faint);
+        opacity: 0.7;
+        transition: opacity $transition-slow;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    // ---------- Drop overlay ----------
+
+    .workspace-drop-overlay::before {
+        border-radius: 0;
+    }
+
+    // ---------- Popout windows ----------
+
+    &.is-popout-window .workspace {
+        margin: 0;
+    }
+
+    // ---------- Mobile: keep native tab layout, the floating dock needs a pointer ----------
+
+    &.is-mobile .workspace-split.mod-root .workspace-tabs.mod-top {
+        flex-direction: column;
+
+        .workspace-tab-header-container {
+            position: relative;
+            bottom: auto;
+            left: auto;
+            transform: none;
+            width: auto;
+            max-width: none;
+            height: auto;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+    }
+}

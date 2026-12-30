@@ -1,0 +1,36 @@
+// Dew dark: the same orchid and rose leaf at dusk, in blue-green fog
+$theme-dew-dark: (
+  ctp-rosewater: #EBC2C0,
+  ctp-flamingo: #EBAAB0,
+  ctp-pink: #EE9FC0,
+  ctp-mauve: #D99BC4,       // orchid petals, pink-leaning
+  ctp-red: #E57F90,         // leaf margin and stems
+  ctp-maroon: #CF8791,      // deep orchid throat
+  ctp-peach: #E5AD91,
+  ctp-yellow: #D8CC8C,      // muted pollen
+  ctp-green: #99CC8E,       // orchid stem
+  ctp-teal: #7FCBB8,
+  ctp-sky: #93D3E3,
+  ctp-sapphire: #74BBDD,
+  ctp-blue: #85AEEB,        // fog blue
+  ctp-lavender: #A9BDE8,
+
+  ctp-text: #dcf4d9,
+  ctp-subtext1: #C2D5E4,
+  ctp-subtext0: #D3B3C1,
+
+  ctp-overlay2: #cdb5c1,
+  ctp-overlay1: #829F87,
+  ctp-overlay0: #8cb7df,
+
+  ctp-surface2: #566F5C,
+  ctp-surface1: #495E78,
+  ctp-surface0: #44333F,
+
+  ctp-base: #413c49,        // neutral slate fog
+  ctp-mantle: #2c3041,      // blue dusk
+  ctp-crust: #2F222D,       // rose-shadow night
+
+  theme-mode: "dark",
+  theme-name: "dew-dark",
+);

@@ -77,15 +77,15 @@ body {
 }
 
 /* Strip of torn washi tape */
-.polaroid-cards .bases-cards-item::before {
+.polaroid-cards .bases-cards-item::after{
     content: "";
     position: absolute;
-    top: -11px;
+    top: -9px;
     left: 50%;
-    z-index: 3;
+    z-index: 1;
 
-    width: 66px;
-    height: 20px;
+    width: 48px;
+    height: 16px;
 
     background:
         repeating-linear-gradient(
@@ -169,6 +169,12 @@ body {
     line-height: 1.2;
 }
 
+.polaroid-cards .bases-cards-container .bases-cards-item {
+    overflow: visible !important;
+    contain: layout style !important;   /* drops paint containment, which also clips */
+    content-visibility: visible !important;
+    clip-path: none !important;
+}
 
 /* ═════════════════════════════════════════════════════════════
    2. STICKY: pinned notes in rotating colors, folded corners

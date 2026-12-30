@@ -41,6 +41,15 @@ settings:
     -
         label: Tessera
         value: ctp-tessera-light
+    -
+        label: Pinky Promise
+        value: ctp-pinky-promise-light
+    -
+        label: Dew
+        value: ctp-dew-light
+    -
+        label: Kissa
+        value: ctp-kissa-light
 -
     id: anuppuccin-theme-dark
     title: Dark Theme Flavor
@@ -70,6 +79,21 @@ settings:
     -
         label: Tessera
         value: ctp-tessera-dark
+    -
+        label: Pinky Promise
+        value: ctp-pinky-promise-dark
+    -
+        label: Dew
+        value: ctp-dew-dark
+    -
+        label: Kissa
+        value: ctp-kissa-dark
+-
+    id: anp-kissa-pattern-inverse
+    title: Move Kissa Pattern to Side Panes
+    description: Keep the note editor plain and show the sprig design on the left and right workspace panes instead.
+    type: class-toggle
+    default: false
 -
     id: anuppuccin-light-theme-accents
     title: Light Theme Accent
@@ -1084,6 +1108,9 @@ settings:
     -
         label: Zen
         value: anp-zen
+    -
+        label: Dock
+        value: anp-dock
 -
     id: anp-bg-fix
     title: Background fix for applying colors

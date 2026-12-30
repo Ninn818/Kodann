@@ -1,0 +1,38 @@
+
+// Dark: berry paper and cream print under a soft vintage ink palette.
+$theme-pinky-promise-dark: (
+  ctp-rosewater: #F0C4B8,
+  ctp-flamingo: #E8A5A5,
+  ctp-pink: #E69BB3,
+  ctp-mauve: #C28AA9,
+  ctp-red: #D77773,
+  ctp-maroon: #B85C6A,
+  ctp-peach: #D29B80,
+  ctp-yellow: #D1BD83,
+  ctp-green: #A8A87A,
+  ctp-teal: #87A59A,
+  ctp-sky: #A3B3C7,
+  ctp-sapphire: #8599B4,
+  ctp-blue: #8B9CBF,
+  ctp-lavender: #B0A0C1,
+
+  ctp-text: #F6E7D2,       // cream recipe print
+  ctp-subtext1: #E3CBBF,
+  ctp-subtext0: #C8AAA7,
+
+  ctp-overlay2: #A88B8F,
+  ctp-overlay1: #846B73,
+  ctp-overlay0: #65515B,
+
+  ctp-surface2: #68434B,
+  ctp-surface1: #50353D,
+  ctp-surface0: #3B282F,
+
+  ctp-base: #2F2026,       // berry-black page
+  ctp-mantle: #25191E,     // darker paper panels
+  ctp-crust: #1C1317,      // deepest ink shadow
+
+  theme-mode: "dark",
+  theme-name: "pinky-promise-dark",
+);
+ 

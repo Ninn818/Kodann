@@ -167,6 +167,48 @@
     --h5-color: rgb(var(--ctp-yellow));
     --h6-color: rgb(var(--ctp-sapphire));
 }
+
+
+.theme-light.ctp-pinky-promise-light .app-container,
+.theme-light.ctp-pinky-promise-light .print {
+  --h1-color: rgb(var(--ctp-red));
+  --h2-color: rgb(var(--ctp-rosewater));
+  --h3-color: rgb(var(--ctp-pink));
+  --h4-color: rgb(var(--ctp-mauve));
+  --h5-color: rgb(var(--ctp-blue));
+  --h6-color: rgb(var(--ctp-green));
+}
+
+.theme-dark.ctp-pinky-promise-dark .app-container,
+.theme-dark.ctp-pinky-promise-dark .print {
+  --h1-color: rgb(var(--ctp-red));
+  --h2-color: rgb(var(--ctp-pink));
+  --h3-color: rgb(var(--ctp-mauve));
+  --h4-color: rgb(var(--ctp-blue));
+  --h5-color: rgb(var(--ctp-yellow));
+  --h6-color: rgb(var(--ctp-green));
+}
+
+.theme-light.ctp-dew-light .app-container,
+.theme-light.ctp-dew-light .print {
+    --h1-color: color-mix(in srgb, rgb(var(--ctp-green)) 84%, white);
+    --h2-color: color-mix(in srgb, rgb(var(--ctp-teal)) 84%, white);
+    --h3-color: color-mix(in srgb, rgb(var(--ctp-sky)) 84%, white);
+    --h4-color: color-mix(in srgb, rgb(var(--ctp-blue)) 84%, white);
+    --h5-color: color-mix(in srgb, rgb(var(--ctp-mauve)) 84%, white);
+    --h6-color: color-mix(in srgb, rgb(var(--ctp-pink)) 84%, white);
+}
+
+.theme-dark.ctp-dew-dark .app-container,
+.theme-dark.ctp-dew-dark .print {
+    --h1-color: #D6A7B0; // rose leaf edge
+    --h2-color: #C7A8C3; // soft orchid
+    --h3-color: #B4ADC7; // orchid in the mist
+    --h4-color: #A4B9CB; // cool fog
+    --h5-color: #95B9AD; // dew-blue
+    --h6-color: #A5C1AD; // shaded foliage
+}
+
 // Custom header font
 
 $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
@@ -200,6 +242,7 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
                 border-bottom-color: currentColor;
             }
         }
+
     }
 
     .cm-formatting-header-#{$i} {
@@ -231,4 +274,26 @@ $accents: "rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
     --h4-font: var(--anp-editor-font);
     --h5-font: var(--anp-editor-font);
     --h6-font: var(--anp-editor-font);
+}
+
+// Kissa: rose, clover, and cocoa headings.
+body.theme-light.ctp-kissa-light,
+body.theme-dark.ctp-kissa-dark {
+  --h1-color: rgb(var(--ctp-pink));
+  --h2-color: rgb(var(--ctp-red));
+  --h3-color: rgb(var(--ctp-green));
+  --h4-color: rgb(var(--ctp-teal));
+  --h5-color: rgb(var(--ctp-peach));
+  --h6-color: rgb(var(--ctp-mauve));
+  --inline-title-color: rgb(var(--ctp-pink));
+}
+
+body.theme-light.ctp-kissa-light {
+  --h1-color: color-mix(in srgb, rgb(var(--ctp-pink)) 80%, white);
+  --h2-color: color-mix(in srgb, rgb(var(--ctp-red)) 80%, white);
+  --h3-color: color-mix(in srgb, rgb(var(--ctp-green)) 80%, white);
+  --h4-color: color-mix(in srgb, rgb(var(--ctp-teal)) 80%, white);
+  --h5-color: color-mix(in srgb, rgb(var(--ctp-peach)) 80%, white);
+  --h6-color: color-mix(in srgb, rgb(var(--ctp-mauve)) 80%, white);
+  --inline-title-color: color-mix(in srgb, rgb(var(--ctp-pink)) 80%, white);
 }

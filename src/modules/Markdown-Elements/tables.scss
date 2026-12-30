@@ -498,3 +498,66 @@ $table-styling: th-highlight, row-alt, col-alt, full, checkered;
     }
   }
 }
+
+// Dew tables: soft frame, misty header, thin rows, one bead on hover.
+// Works in Reading view and Live Preview; leaves Dataview tables alone.
+
+body.theme-light.ctp-dew-light,
+body.theme-dark.ctp-dew-dark{
+  :is(.markdown-rendered, .markdown-preview-view, .is-live-preview)
+    table:not(.dataview):not(.table-disable) {
+    --dt-line: rgba(var(--ctp-text), 0.09);
+
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid rgba(var(--ctp-teal), 0.28);
+    border-radius: 14px 5px 14px 5px; // same leaf shape as the callouts, gentler
+
+    th,
+    td {
+      border: 0; // clears the old grid lines
+      padding: 0.45em 0.95em;
+    }
+
+    // ── Header: a wash of mist over a fine leaf edge ────────
+    thead th {
+      background-color: rgba(var(--ctp-teal), 0.13);
+      border-bottom: 1.5px solid rgba(var(--ctp-pink), 0.55);
+      color: rgb(var(--ctp-text));
+      font-weight: 600;
+    }
+
+    // ── Body: thin rows, faint stripes ──────────────────────
+    tbody {
+      td {
+        color: rgb(var(--ctp-subtext1));
+      }
+
+      tr + tr td {
+        border-top: 1px solid var(--dt-line);
+      }
+
+      tr:nth-child(even) td {
+        background-color: rgba(var(--ctp-teal), 0.045);
+      }
+
+      tr:hover td {
+        background-color: rgba(var(--ctp-pink), 0.09);
+      }
+
+      // A single dewdrop marks the row under the cursor
+      tr:hover td:first-child {
+        background-image: radial-gradient(circle at 7px 50%,
+          rgba(255, 255, 255, 0.9) 0 0.8px,
+          rgba(var(--ctp-teal), 0.85) 1.4px 3px,
+          transparent 3.6px);
+      }
+    }
+
+    // Round the corner cells to sit inside the frame
+    thead tr th:first-child { border-top-left-radius: 13px; }
+    thead tr th:last-child { border-top-right-radius: 4px; }
+    tbody tr:last-child td:first-child { border-bottom-left-radius: 4px; }
+    tbody tr:last-child td:last-child { border-bottom-right-radius: 13px; }
+  }
+}

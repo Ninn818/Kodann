@@ -1,0 +1,37 @@
+
+// Light: faded blush recipe paper, berry ink, and muted pantry colors.
+$theme-pinky-promise-light: (
+  ctp-rosewater: #AB6574,  // vintage rose
+  ctp-flamingo: #A95A6E,   // deeper pink print
+  ctp-pink: #B14F6F,       // berry pink
+  ctp-mauve: #90667A,      // dusty mauve ink
+  ctp-red: #9E424F,        // recipe-card red
+  ctp-maroon: #783842,     // dark berry
+  ctp-peach: #A76856,      // faded coral
+  ctp-yellow: #89784C,     // muted pantry gold
+  ctp-green: #73784F,      // herb green
+  ctp-teal: #63837A,       // faded sage
+  ctp-sky: #7A8FA5,        // blue-gray illustration ink
+  ctp-sapphire: #657D9D,   // slate blue
+  ctp-blue: #586F94,       // faded cookbook blue
+  ctp-lavender: #85718F,   // soft violet ink
+
+  ctp-text: #563D3F,       // dark berry-brown print
+  ctp-subtext1: #735458,   // softened ink
+  ctp-subtext0: #8E6F70,   // faint print
+
+  ctp-overlay2: #9A7E7C,   // muted labels
+  ctp-overlay1: #B89A96,   // dividers and borders
+  ctp-overlay0: #D1B6B0,   // faint guides
+
+  ctp-surface2: #D6B6B4,   // raised panels
+  ctp-surface1: #E8CECA,   // soft card surfaces
+  ctp-surface0: #F2DDDA,   // pale printed surface
+
+  ctp-base: #F7E6E0,       // blush-cream page
+  ctp-mantle: #F2D7D5,     // pink paper panels
+  ctp-crust: #EAC5C8,      // deeper rose paper
+
+  theme-mode: "light",
+  theme-name: "pinky-promise-light",
+);

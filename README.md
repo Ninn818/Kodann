@@ -83,7 +83,7 @@ For upstream AnuPpuccin discussions and community snippets, visit [the original 
 ### Custom palette
 
 <p align="center"> <img src="assets/gh-colorscheme-preview.webp"> </p>
-The theme includes 16 built-in flavors across eight palette families, including Botanical, a parchment-and-olive palette; Etching, an antique paper-and-ink palette; and Tessera, with cream and cool taupe backgrounds and pastel accents. More colors are available through the <a href="https://github.com/Ninn818/Kodann/blob/main/snippets/extended-colorschemes.css">extended colorschemes</a> snippet. Palette colors are integrated throughout the interface, including callouts and other UI elements.
+The theme includes 20 built-in flavors across ten palette families, including Botanical, a parchment-and-olive palette; Etching, an antique paper-and-ink palette; Tessera, with cream and cool taupe backgrounds and pastel accents; Pinky Promise, with faded blush paper, cream print, and vintage pantry colors; and Kissa, a cream, rose, clover, and cocoa tea-room palette. More colors are available through the <a href="https://github.com/Ninn818/Kodann/blob/main/snippets/extended-colorschemes.css">extended colorschemes</a> snippet. Palette colors are integrated throughout the interface, including callouts and other UI elements.
 
 ### Layouts
 
